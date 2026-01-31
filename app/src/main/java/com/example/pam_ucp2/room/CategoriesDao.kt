@@ -5,11 +5,14 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CategoriesDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCategory(categories: Categories)
 
-    @Update
-    suspend fun updateCategory(categories: Categories)
+    @Query("UPDATE categories SET isDeleted = 1 WHERE categoryId = :id")
+    suspend fun softDeleteCategory(id: Int)
+
+    @Query("SELECT parentCategoryId FROM categories WHERE categoryId = :id")
+    suspend fun getParentIdById(id: Int): Int?
 
     @Query("""
         WITH RECURSIVE sub_categories AS (

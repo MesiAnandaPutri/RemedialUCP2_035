@@ -5,8 +5,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BookDao {
-    @Insert
-    suspend fun insertBook(book: Book)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertBook(book: Book): Long
 
     @Query("""
         WITH RECURSIVE sub_cat AS (
@@ -18,9 +18,12 @@ interface BookDao {
     """)
     fun getBooksByCategoryRecursive(parentId: Int): Flow<List<Book>>
 
-    @Update
-    suspend fun updateBook(book: Book)
+    @Query("UPDATE books SET isDeleted = 1 WHERE categoryId = :catId")
+    suspend fun softDeleteBooksByCategory(catId: Int)
 
-    @Delete
-    suspend fun deleteBook(book: Book)
+    @Query("UPDATE books SET categoryId = NULL WHERE categoryId = :catId")
+    suspend fun unlinkBooksFromCategory(catId: Int)
+
+    @Query("SELECT * FROM books WHERE isDeleted = 0")
+    fun getAllBooks(): Flow<List<Book>>
 }
