@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">PAM_UCP2</string>
+
+    <!-- Buku -->
+    <string name="judul_buku">Judul Buku</string>
+    <string name="penulis_buku">Penulis Buku</string>
+    <string name="kategori_buku">Kategori Buku</string>
+    <string name="tanggal_masuk">Tanggal Masuk</string>
+    <string name="tambah_buku">Tambah Buku</string>
+    <string name="edit_buku">Edit Buku</string>
+    <string name="detail_buku">Detail Buku</string>
+    <string name="title_tambah_buku_kategori">Tambah Data Inventaris</string>
+    <string name="title_daftar_buku_hapus_kategori">Daftar Buku &amp; Hapus Kategori</string>
+    <string name="title_cari_buku">Cari Buku</string>
+
+
+    <!-- Kategori -->
+    <string name="nama_kategori">Nama Kategori</string>
+    <string name="tambah_kategori">Tambah Kategori</string>
+
+    <!-- Aksi -->
+    <string name="simpan">Simpan</string>
+    <string name="hapus">Hapus</string>
+    <string name="batal">Batal</string>
+</resources>
